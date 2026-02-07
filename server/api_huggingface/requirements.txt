@@ -1,0 +1,8 @@
+tensorflow
+gradio
+opencv-python
+matplotlib
+pillow
+huggingface_hub
+fastapi
+uvicorn
