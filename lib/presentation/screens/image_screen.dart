@@ -677,7 +677,7 @@ class _ImageScreenState extends State<ImageScreen> {
                 Text(
                   'CLINICAL RECOMMENDATIONS',
                   style: TextStyle(
-                    fontSize: 18,
+                    fontSize: 16,
                     fontWeight: FontWeight.w600,
                     color: Colors.green,
                   ),
