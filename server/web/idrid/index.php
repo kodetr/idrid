@@ -165,7 +165,7 @@ require_once 'config.php';
             <div class="logo">
                 <i class="fas fa-eye-medical"></i>
                 <div>
-                    <h1>Deteksi Retinopathy</h1>
+                    <h1>Retinopathy & DME</h1>
                     <p style="color:#000">Sistem Deteksi Retinopathy dan DME Berbasis Citra</p>
                 </div>
             </div>
@@ -186,9 +186,8 @@ require_once 'config.php';
     <section class="hero">
         <div class="container">
             <div class="hero-content">
-                <h2>Sistem Deteksi Retinopathy</h2>
-                <p>Sistem AI untuk analisis citra fundus retina secara otomatis. Deteksi Diabetic Retinopathy (DR) dan
-                    Diabetic Macular Edema (DME) dengan akurasi tinggi dalam hitungan detik.</p>
+                <h2>Retinopathy & DME</h2>
+                <p>Sistem Deteksi Retinopathy dan DME menggunakan algoritma DenseNet-121.</p>
                 <div class="hero-buttons">
                     <a href="#upload" class="btn-secondary">
                         <i class="fas fa-upload"></i> Mulai Analisis
@@ -303,10 +302,10 @@ require_once 'config.php';
                 <!-- Upload Actions -->
                 <div class="upload-actions">
                     <button id="analyzeBtn" class="btn-primary" disabled>
-                        <i class="fas fa-search"></i> Analisis dengan AI
+                        <i class="fas fa-search"></i> ANALYZE AI
                     </button>
                     <button id="resetBtn" class="btn-secondary">
-                        <i class="fas fa-redo"></i> Reset
+                        <i class="fas fa-redo"></i> RESET
                     </button>
                 </div>
             </div>
@@ -356,48 +355,9 @@ require_once 'config.php';
         </div>
     </section>
 
-    <!-- Demo Section -->
-    <section id="demo" class="demo-section" style="display: none;">
-        <div class="container">
-            <h2 class="section-title">
-                <i class="fas fa-play-circle"></i> Demo Langsung
-            </h2>
-            <p class="section-subtitle">Lihat sistem kami beraksi dengan gambar contoh</p>
-
-            <div class="demo-container">
-                <div class="demo-image">
-                    <img id="demoImage" src="" alt="Demo Image">
-                </div>
-                <div class="demo-controls">
-                    <h3>Pilih Contoh Gambar:</h3>
-                    <div class="demo-buttons">
-                        <button class="demo-btn" data-image="example1.jpg">
-                            <i class="fas fa-eye"></i> Contoh 1
-                        </button>
-                        <button class="demo-btn" data-image="example2.jpg">
-                            <i class="fas fa-eye"></i> Contoh 2
-                        </button>
-                        <button class="demo-btn" data-image="example3.jpg">
-                            <i class="fas fa-eye"></i> Contoh 3
-                        </button>
-                    </div>
-                    <button id="runDemoBtn" class="btn-primary">
-                        <i class="fas fa-play"></i> Jalankan Analisis Demo
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- Results Section (Initially Hidden) -->
     <section id="results" class="results-section" style="display: none;">
         <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">
-                    <i class="fas fa-chart-bar"></i> Hasil Analisis
-                </h2>
-                <p class="section-subtitle">Hasil prediksi dari sistem AI</p>
-            </div>
 
             <div class="results-container">
                 <div class="results-placeholder">
@@ -661,7 +621,7 @@ require_once 'config.php';
                             </a> -->
                             <a href="assets/downloads/idrid.apk" class="download-btn secondary">
                                 <i class="fas fa-download"></i>
-                                APK Direct
+                                Download APK
                             </a>
                         </div>
                     </div>
@@ -705,7 +665,7 @@ require_once 'config.php';
                             </a> -->
                             <a href="assets/downloads/idrid-ios.ipa" class="download-btn secondary">
                                 <i class="fas fa-download"></i>
-                                IPA Direct
+                                Download IPA
                             </a>
                         </div>
                     </div>
@@ -720,8 +680,8 @@ require_once 'config.php';
                 <div class="footer-logo">
                     <i class="fas fa-eye-medical"></i>
                     <div>
-                        <h3>Deteksi Retinopathy</h3>
-                        <p>Sistem Deteksi Retinopathy Diabatic Dan DME Berbasis Citra</p>
+                        <h3>Retinopathy dan DME</h3>
+                        <p>Sistem Deteksi Retinopathy dan DME menggunakan algoritma DenseNet-121</p>
                     </div>
                 </div>
 
@@ -748,15 +708,15 @@ require_once 'config.php';
             </div>
 
             <div class="footer-bottom">
-                <p>&copy; 2024 Deteksi Retinopathy Diabatic Dan DME </p>
-                <p>Powered by <i class="fas fa-heart" style="color: #ef4444;"></i> Kodetr</p>
+                <p>&copy; 2024 Retinopathy & DME </p>
+                <p>Powered by <i class="fas fa-heart" style="color: #ef4444;"></i> <a href="https://kodetr.com" style="color:#fff">Kodetr</a></p>
             </div>
         </div>
     </footer>
 
     <!-- Scripts -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    <script src="script.js"></script>
+    <script src="script.66.js"></script>
 </body>
 
 </html>

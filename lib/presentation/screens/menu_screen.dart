@@ -104,17 +104,17 @@ class _MenuPageState extends State<MenuPage> {
                 ),
 
                 MyVerticalList(
-                  courseImage: 'assets/evaluasi.png',
-                  courseTitle: 'Matrix Evaluasi',
-                  subTitle: 'Matrix evaluasi deteksi IDRiD',
+                  courseImage: 'assets/about.png',
+                  courseTitle: 'Tentang',
+                  subTitle: 'Penjelasan Tentang aplikasi',
                   onPress: () {
-                    _launchURL();
+                    showAboutDialog();
                   },
                 ),
                 SizedBox(height: 20),
                 GestureDetector(
                   onTap: () {
-                    // _launchURLKodetr();
+                    _launchURLKodetr();
                   },
                   child: Center(
                     child: Text(
@@ -133,6 +133,137 @@ class _MenuPageState extends State<MenuPage> {
           ],
         ),
       ),
+    );
+  }
+
+  void showAboutDialog() {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return Dialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
+          elevation: 0,
+          backgroundColor: Colors.transparent,
+          child: Container(
+            padding: EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(20),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black26,
+                  blurRadius: 10,
+                  offset: Offset(0, 5),
+                ),
+              ],
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Header dengan icon dan judul
+                Row(
+                  children: [
+                    Container(
+                      padding: EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        color: Colors.blue.shade50,
+                        borderRadius: BorderRadius.circular(15),
+                      ),
+                      child: Icon(
+                        Icons.info_outline,
+                        color: Colors.blue,
+                        size: 30,
+                      ),
+                    ),
+                    SizedBox(width: 15),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Tentang',
+                            style: TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.black87,
+                            ),
+                          ),
+                          Text(
+                            'Deteksi Diabetic Retinopathy ',
+                            style: TextStyle(
+                              fontSize: 14,
+                              color: Colors.grey.shade600,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: () => Navigator.pop(context),
+                      icon: Icon(Icons.close, color: Colors.grey),
+                    ),
+                  ],
+                ),
+
+                Divider(height: 30, thickness: 1),
+
+                Expanded(
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.vertical,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min, 
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SizedBox(height: 8),
+                  
+                        Text(
+                          'Aplikasi Deteksi Diabetic Retinopathy ini dikembangkan sebagai bagian dari kegiatan penelitian yang bertujuan untuk mendukung deteksi dini komplikasi diabetes mellitus pada retina mata. Sistem ini memanfaatkan teknologi kecerdasan buatan (Artificial Intelligence) dan deep learning berbasis citra retina untuk membantu proses identifikasi tingkat keparahan Diabetic Retinopathy secara otomatis dan objektif.\n\n'
+                          'Penelitian ini berfokus pada pengolahan citra fundus retina menggunakan model deep learning terlatih (pretrained models) yang telah disesuaikan (fine-tuning) agar mampu mengenali pola patologis khas Diabetic Retinopathy dengan tingkat akurasi yang tinggi.\n\n'
+                          'Penelitian dan pengembangan aplikasi ini didanai melalui skema hibah penelitian yang diselenggarakan oleh Badan Riset dan Inovasi Nasional (BRIN) Republik Indonesia berdasarkan Surat Keputusan Nomor 105/II.7/HK/2025 tentang Penerima Program Riset dan Inovasi untuk Indonesia Maju Kompetisi Gelombang 10.\n\n'
+                          'Kami menyampaikan apresiasi dan ucapan terima kasih yang sebesar-besarnya kepada Badan Riset dan Inovasi Nasional (BRIN) atas dukungan pendanaan, serta kepercayaan yang diberikan dalam pelaksanaan penelitian ini. Ucapan terima kasih juga kami sampaikan kepada seluruh tim peneliti, mitra akademik, serta pihak-pihak yang telah berkontribusi dalam pengembangan, pengujian, dan penyempurnaan sistem ini. Dukungan dan kolaborasi yang terjalin menjadi faktor penting dalam mewujudkan inovasi yang diharapkan dapat memberikan manfaat nyata bagi peningkatan kualitas deteksi dini Diabetic Retinopathy di Indonesia.',
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: Colors.grey.shade700,
+                            height: 1.5,
+                          ),
+                          textAlign: TextAlign.justify,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+
+                // SizedBox(height: 20),
+
+                // SizedBox(
+                //   width: double.infinity,
+                //   child: ElevatedButton(
+                //     onPressed: () => Navigator.pop(context),
+                //     style: ElevatedButton.styleFrom(
+                //       backgroundColor: Colors.blue,
+                //       foregroundColor: Colors.white,
+                //       padding: EdgeInsets.symmetric(vertical: 15),
+                //       shape: RoundedRectangleBorder(
+                //         borderRadius: BorderRadius.circular(15),
+                //       ),
+                //     ),
+                //     child: Text(
+                //       'Tutup',
+                //       style: TextStyle(
+                //         fontSize: 16,
+                //         fontWeight: FontWeight.w600,
+                //       ),
+                //     ),
+                //   ),
+                // ),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }
