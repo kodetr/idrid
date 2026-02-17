@@ -15,7 +15,6 @@ require_once 'config.php';
     <link rel="icon" type="image/x-icon" href="assets/images/logo.png">
 
     <style>
-        /* Additional styles for better upload area */
         .upload-area {
             position: relative;
             min-height: 300px;
@@ -146,6 +145,28 @@ require_once 'config.php';
                 font-size: 1.2rem;
             }
         }
+
+        .logo-row {
+            display: flex;
+            justify-content: flex-start; 
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 20px; 
+            flex-wrap: wrap; 
+        }
+        
+        .logo-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo-item img {
+            height: 60px;
+            width: auto; 
+            object-fit: contain;
+            /*filter: brightness(0) invert(0); */
+        }
     </style>
 </head>
 
@@ -186,6 +207,22 @@ require_once 'config.php';
     <section class="hero">
         <div class="container">
             <div class="hero-content">
+                <div class="logo-row">
+                    <div class="logo-item">
+                        <img src="assets/images/ubg.png"/>
+                    </div>
+                    <div class="logo-item">
+                        <img src="assets/images/brin.png"/>
+                    </div>
+                    <div class="logo-item">
+                        <img src="assets/images/kem_rise.png"/>
+                    </div>
+                    <div class="logo-item">
+                        <img src="assets/images/lpdp.png"/>
+                    </div>
+                </div>
+                <div class="hero-image"></div>
+                
                 <h2>Retinopathy & DME</h2>
                 <p>Sistem Deteksi Retinopathy dan DME menggunakan algoritma DenseNet-121.</p>
                 <div class="hero-buttons">
