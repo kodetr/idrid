@@ -162,7 +162,7 @@ require_once 'config.php';
         }
         
         .logo-item img {
-            height: 60px;
+            height: 50px;
             width: auto; 
             object-fit: contain;
             /*filter: brightness(0) invert(0); */
@@ -186,14 +186,15 @@ require_once 'config.php';
             <div class="logo">
                 <i class="fas fa-eye-medical"></i>
                 <div>
-                    <h1>Retinopathy & DME</h1>
-                    <p style="color:#000">Sistem Deteksi Retinopathy dan DME Berbasis Citra</p>
+                    <h1>Retinopathy</h1>
+                    <p style="color:#000">Sistem Deteksi Retinopathy</p>
                 </div>
             </div>
             <nav>
                 <ul>
                     <li><a href="#" class="active"><i class="fas fa-home"></i> Home</a></li>
                     <li><a href="#teams"><i class="fas fa-users"></i> Teams</a></li>
+                    <li><a href="#about"><i class="fas fa-info-circle"></i> About</a></li>
                     <li><a href="#testing"><i class="fas fa-vial"></i> Testing</a></li>
                     <li><a href="#download"><i class="fas fa-mobile-alt"></i> Mobile</a></li>
                     <li><a href="#api"><i class="fas fa-code"></i> API</a></li>
@@ -223,7 +224,7 @@ require_once 'config.php';
                 </div>
                 <div class="hero-image"></div>
                 
-                <h2>Retinopathy & DME</h2>
+                <h2>Retinopathy</h2>
                 <p>Sistem Deteksi Retinopathy dan DME menggunakan algoritma DenseNet-121.</p>
                 <div class="hero-buttons">
                     <a href="#upload" class="btn-secondary">
@@ -481,6 +482,36 @@ require_once 'config.php';
                     <div class="stat-label">Publikasi Ilmiah</div>
                 </div>
             </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-info-circle"></i> Tentang Aplikasi
+                </h2>
+                <p class="section-subtitle">Sistem Deteksi Retinopathy Diabetik (DR) dan Diabetic Macular Edema (DME) berbasis Deep Learning</p>
+            </div>
+    
+            <div class="about-grid">
+                <div class="about-card">
+                    
+                    <p style="text-align: justify">
+                    Aplikasi Deteksi Diabetic Retinopathy ini dikembangkan sebagai bagian dari kegiatan penelitian yang bertujuan untuk mendukung deteksi dini komplikasi diabetes mellitus pada retina mata. Sistem ini memanfaatkan teknologi kecerdasan buatan (Artificial Intelligence) dan deep learning berbasis citra retina untuk membantu proses identifikasi tingkat keparahan Diabetic Retinopathy secara otomatis dan objektif.
+                    </p>
+                     <p style="text-align: justify">
+                    Penelitian ini berfokus pada pengolahan citra fundus retina menggunakan model deep learning terlatih (pretrained models) yang telah disesuaikan (fine-tuning) agar mampu mengenali pola patologis khas Diabetic Retinopathy dengan tingkat akurasi yang tinggi.
+                    </p>
+                     <p style="text-align: justify">
+                    Penelitian dan pengembangan aplikasi ini didanai melalui skema hibah penelitian yang diselenggarakan oleh Badan Riset dan Inovasi Nasional (BRIN) Republik Indonesia berdasarkan Surat Keputusan Nomor 105/II.7/HK/2025 tentang Penerima Program Riset dan Inovasi untuk Indonesia Maju Kompetisi Gelombang 10.
+                    </p>
+                     <p style="text-align: justify">
+                    Kami menyampaikan apresiasi dan ucapan terima kasih yang sebesar-besarnya kepada Badan Riset dan Inovasi Nasional (BRIN) atas dukungan pendanaan, serta kepercayaan yang diberikan dalam pelaksanaan penelitian ini. Ucapan terima kasih juga kami sampaikan kepada seluruh tim peneliti, mitra akademik, serta pihak-pihak yang telah berkontribusi dalam pengembangan, pengujian, dan penyempurnaan sistem ini. Dukungan dan kolaborasi yang terjalin menjadi faktor penting dalam mewujudkan inovasi yang diharapkan dapat memberikan manfaat nyata bagi peningkatan kualitas deteksi dini Diabetic Retinopathy di Indonesia.
+                    </p>
+                   
+                </div>
+        </div>
     </section>
 
     <!-- API Section -->
