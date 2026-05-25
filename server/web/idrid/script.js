@@ -128,6 +128,8 @@ $(document).ready(function () {
         reader.onload = function (e) {
             uploadedImage = file;
             uploadedImageData = e.target.result;
+            testImageForAnalysis = null;
+            window.testImageForAnalysis = null;
             showPreview(e.target.result);
             $('#analyzeBtn').prop('disabled', false).css('opacity', '1');
 
@@ -202,6 +204,7 @@ $(document).ready(function () {
         // Clear semua image data
         uploadedImage = null;
         uploadedImageData = null;
+        testImageForAnalysis = null;
         window.testImageForAnalysis = null; // Clear test image juga
 
         hideError();
@@ -211,7 +214,9 @@ $(document).ready(function () {
     }
 
     function analyzeImage() {
-        if (!uploadedImage) {
+        const selectedTestImage = testImageForAnalysis || window.testImageForAnalysis;
+
+        if (!uploadedImage && !selectedTestImage) {
             showError('Silakan pilih gambar terlebih dahulu');
             return;
         }
@@ -220,46 +225,71 @@ $(document).ready(function () {
 
         showLoading();
 
-        // Create FormData
-        const formData = new FormData();
-        formData.append('file', uploadedImage);
+        const sendRequest = function (file) {
+            const formData = new FormData();
+            formData.append('file', file);
 
-        // Send to API
-        $.ajax({
-            url: 'https://kodetr-idrid.hf.space/api/predict',
-            type: 'POST',
-            data: formData,
-            processData: false,
-            contentType: false,
-            timeout: 30000, // 30 seconds timeout
-            beforeSend: function () {
-                console.log('Sending request to API...');
-            },
-            success: function (response) {
-                console.log('API Response:', response);
-                hideLoading();
-                handleAnalysisResponse(response);
-            },
-            error: function (xhr, status, error) {
-                console.error('API Error:', xhr, status, error);
-                hideLoading();
+            $.ajax({
+                url: 'https://kodetr-idrid.hf.space/api/predict',
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                timeout: 30000,
+                beforeSend: function () {
+                    console.log('Sending request to API...');
+                },
+                success: function (response) {
+                    console.log('API Response:', response);
+                    hideLoading();
+                    handleAnalysisResponse(response);
+                },
+                error: function (xhr, status, error) {
+                    console.error('API Error:', xhr, status, error);
+                    hideLoading();
 
-                let errorMsg = 'Terjadi kesalahan saat menghubungi server';
+                    let errorMsg = 'Terjadi kesalahan saat menghubungi server';
 
-                if (xhr.responseJSON && xhr.responseJSON.error) {
-                    errorMsg = xhr.responseJSON.error;
-                } else if (error === 'timeout') {
-                    errorMsg = 'Waktu permintaan habis. Silakan coba lagi.';
-                } else if (xhr.status === 0) {
-                    errorMsg = 'Tidak dapat terhubung ke server. Periksa koneksi internet Anda.';
+                    if (xhr.responseJSON && xhr.responseJSON.error) {
+                        errorMsg = xhr.responseJSON.error;
+                    } else if (error === 'timeout') {
+                        errorMsg = 'Waktu permintaan habis. Silakan coba lagi.';
+                    } else if (xhr.status === 0) {
+                        errorMsg = 'Tidak dapat terhubung ke server. Periksa koneksi internet Anda.';
+                    }
+
+                    showError(errorMsg);
+                },
+                complete: function () {
+                    console.log('API request completed');
                 }
+            });
+        };
 
-                showError(errorMsg);
-            },
-            complete: function () {
-                console.log('API request completed');
-            }
-        });
+        if (uploadedImage) {
+            sendRequest(uploadedImage);
+            return;
+        }
+
+        fetch(selectedTestImage.src)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                return response.blob();
+            })
+            .then(blob => {
+                const name = (selectedTestImage.name && selectedTestImage.name.includes('.'))
+                    ? selectedTestImage.name
+                    : 'testing-image.jpg';
+                const file = new File([blob], name, { type: blob.type || 'image/jpeg' });
+                sendRequest(file);
+            })
+            .catch(error => {
+                console.error('Error fetching test image:', error);
+                hideLoading();
+                showError('Gagal memuat gambar testing: ' + error.message);
+            });
     }
 
     function handleAnalysisResponse(response) {

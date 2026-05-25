@@ -784,7 +784,7 @@ require_once 'config.php';
 
     <!-- Scripts -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-    <script src="script.66.js"></script>
+    <script src="script.js"></script>
 </body>
 
 </html>
