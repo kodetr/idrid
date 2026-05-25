@@ -513,13 +513,12 @@ $(document).ready(function () {
         const windowWidth = $(window).width();
 
         if (windowWidth < 768) {
-            // Add mobile menu button
-            // const menuButton = $('<button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>');
-            // $('.header .container').append(menuButton);
-
-            menuButton.on('click', function () {
-                $('nav ul').toggleClass('show');
-            });
+            const menuButton = $('.mobile-menu-btn');
+            if (menuButton.length) {
+                menuButton.on('click', function () {
+                    $('nav ul').toggleClass('show');
+                });
+            }
 
             // Close menu when clicking outside
             $(document).on('click', function (e) {
